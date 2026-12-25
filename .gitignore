@@ -1,0 +1,50 @@
+# Python
+.venv/
+**/__pycache__
+*.pyc
+.coverage
+
+
+
+# Environment
+.env
+.env*
+!.env.example
+onlinestore-key.json
+
+# Database
+*.sqlite3
+
+# Django
+staticfiles/
+
+# Frontend (web/ has its own .gitignore for dist/, .vite/, etc.)
+node_modules/
+
+# OS
+.DS_Store
+**/.DS_Store
+.vscode/
+
+# Data / scripts
+data/
+data.json
+csv_data_add.py
+staticfiles_issue.txt
+rapport-brut.txt
+audit-fichiers.txt
+verif-django-npm.txt
+npm-audit-complet.txt
+etape1.txt
+
+# Secrets & fichiers locaux
+.env
+.env.*
+media/
+staticfiles/
+node_modules/
+web/node_modules/
+web/dist/
+__pycache__/
+*.pyc
+.venv/
