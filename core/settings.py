@@ -263,3 +263,11 @@ if not DEBUG:
 import sys
 REST_FRAMEWORK["NUM_PROXIES"] = 1
 REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"] = {"order": None if "test" in sys.argv else "10/hour"}
+
+# --- Render ALLOWED_HOSTS ---
+_render_host = os.getenv("RENDER_EXTERNAL_HOSTNAME")
+if _render_host and _render_host not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(_render_host)
+for _default_host in ("fat-boutique.onrender.com", ".onrender.com"):
+    if _default_host not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(_default_host)
