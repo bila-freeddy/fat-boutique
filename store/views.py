@@ -79,7 +79,11 @@ class CategoryListView(generics.ListAPIView):
             products = Product.objects.filter(category__name=category, available=True)
             serializer = ProductSerializer(products, many=True)
             return Response(serializer.data)
-        return self.list(request)
+        try:
+            return self.list(request)
+        except Exception:
+            logger.exception("Erreur dans CategoryListView.list()")
+            raise
 
 
 class OrderView(generics.CreateAPIView):

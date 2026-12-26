@@ -1,3 +1,5 @@
+import logging
+logger = logging.getLogger(__name__)
 import re
 
 import cloudinary
@@ -11,12 +13,18 @@ def _resolve_image_url(image_field):
     # Legacy rows store a full upload fragment; Cloudinary would double-prefix it.
     if not image_field:
         return None
-    name = image_field.name
-    if name.startswith('image/upload/'):
-        cloud = cloudinary.config().cloud_name
+    name = getattr(image_field, "name", "") or ""
+    if name.startswith(("http://", "https://")):
+        return name
+    if name.startswith("image/upload/"):
+        cloud = getattr(cloudinary.config(), "cloud_name", None)
         if cloud:
-            return f'https://res.cloudinary.com/{cloud}/{name}'
-    return image_field.url
+            return f"https://res.cloudinary.com/{cloud}/{name}"
+    try:
+        return image_field.url
+    except Exception:
+        logger.exception("Échec résolution URL image pour %r", name)
+        return None
 
 
 class ProductSerializer(serializers.ModelSerializer):
