@@ -264,10 +264,43 @@ import sys
 REST_FRAMEWORK["NUM_PROXIES"] = 1
 REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"] = {"order": None if "test" in sys.argv else "10/hour"}
 
-# --- Render ALLOWED_HOSTS ---
-_render_host = os.getenv("RENDER_EXTERNAL_HOSTNAME")
-if _render_host and _render_host not in ALLOWED_HOSTS:
-    ALLOWED_HOSTS.append(_render_host)
-for _default_host in ("fat-boutique.onrender.com", ".onrender.com"):
-    if _default_host not in ALLOWED_HOSTS:
-        ALLOWED_HOSTS.append(_default_host)
+# --- Render Hardened Host & Security ---
+_is_prod = os.getenv("ENVIRONMENT") == "production" or bool(os.getenv("RENDER"))
+_allowed_hosts = [
+    h.strip().lower()
+    for h in os.getenv("ALLOWED_HOSTS", "").split(",")
+    if h.strip()
+]
+for _host in (os.getenv("RENDER_EXTERNAL_HOSTNAME", ""), "fat-boutique.onrender.com"):
+    _host = _host.strip().lower()
+    if _host and _host not in _allowed_hosts:
+        _allowed_hosts.append(_host)
+if not _is_prod:
+    for _dev_host in ("localhost", "127.0.0.1"):
+        if _dev_host not in _allowed_hosts:
+            _allowed_hosts.append(_dev_host)
+ALLOWED_HOSTS = _allowed_hosts
+
+_csrf_origins = [
+    o.strip()
+    for o in os.getenv("CSRF_TRUSTED_ORIGINS", "").split(",")
+    if o.strip()
+]
+for _host in _allowed_hosts:
+    if _host in ("localhost", "127.0.0.1"):
+        continue
+    _origin = f"https://{_host}"
+    if _origin not in _csrf_origins:
+        _csrf_origins.append(_origin)
+CSRF_TRUSTED_ORIGINS = _csrf_origins
+
+if _is_prod:
+    DEBUG = False
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    SECURE_SSL_REDIRECT = os.getenv("SECURE_SSL_REDIRECT", "true").lower() == "true"
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SESSION_COOKIE_HTTPONLY = True
+    CSRF_COOKIE_HTTPONLY = True
+    SECURE_CONTENT_TYPE_NOSNIFF = True
+    SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
