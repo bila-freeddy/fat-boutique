@@ -112,7 +112,7 @@ interface OrderHeader {
 // details echoed back into a forwardable text.
 export function buildWhatsAppUrl(header: OrderHeader, items: CartItem[]): string {
   const headerLines = [
-    '*Commande Mira Cosmétique*',
+    '*Commande Fat Boutique*',
     '',
     `*Nom :* ${header.name}`,
     `*Adresse :* ${header.address}`,

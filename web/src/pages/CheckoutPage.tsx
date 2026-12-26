@@ -44,7 +44,7 @@ export const CheckoutPage = () => {
     <div className="min-h-screen bg-[#fdf8f5] text-stone-900">
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&display=swap" />
       <nav className="flex items-center justify-between border-b border-rose-100 px-6 py-4">
-        <Link to="/" className="text-2xl font-bold" style={serif}>Mira Cosmétique</Link>
+        <Link to="/" className="text-2xl font-bold" style={serif}>Fat Boutique</Link>
         <Link to="/boutique" className="text-sm">← Boutique</Link>
       </nav>
 

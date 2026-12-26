@@ -31,14 +31,14 @@ export const BoutiquePage = () => {
     <div className="min-h-screen bg-[#fdf8f5] pb-24 text-stone-900 lg:pb-0">
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" />
       <nav className="sticky top-0 z-40 flex items-center justify-between border-b border-rose-100 bg-[#fdf8f5]/90 px-6 py-4 backdrop-blur-md">
-        <Link to="/" className="text-2xl font-bold" style={serif}>Mira Cosmétique</Link>
+        <Link to="/" className="text-2xl font-bold" style={serif}>Fat Boutique</Link>
         <Link to="/" className="text-sm text-stone-600">← Accueil</Link>
       </nav>
 
       <div className="mx-auto grid max-w-7xl gap-8 px-6 py-8 lg:grid-cols-[1fr_20rem]">
         <main>
           <h1 className="text-4xl italic" style={serif}>Votre commande</h1>
-          <input value={recherche} onChange={(e) => setRecherche(e.target.value)} placeholder="Rechercher un soin…" className="mt-6 w-full rounded-full border border-rose-200 bg-white px-5 py-3 text-sm outline-rose-300" />
+          <input value={recherche} onChange={(e) => setRecherche(e.target.value)} placeholder="Rechercher un produit…" className="mt-6 w-full rounded-full border border-rose-200 bg-white px-5 py-3 text-sm outline-rose-300" />
           <div className="mt-4 flex gap-3 overflow-x-auto pb-2">
             <button onClick={() => setActif(null)} className={pilule(actif === null)}>Tout</button>
             {categories.map((c) => (

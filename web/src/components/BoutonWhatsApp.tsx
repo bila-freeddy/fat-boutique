@@ -1,6 +1,6 @@
 import { MessageCircle } from "lucide-react";
 
-const message = encodeURIComponent("Bonjour Mira Cosmétique, j'aimerais un conseil.");
+const message = encodeURIComponent("Bonjour Fat Boutique, j'aimerais un conseil.");
 
 export function BoutonWhatsApp() {
   return (
